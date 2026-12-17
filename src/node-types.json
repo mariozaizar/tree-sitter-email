@@ -1,0 +1,1011 @@
+[
+  {
+    "type": "address_header",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "header_name",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "address_list",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "address_list",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "encoded_word",
+          "named": true
+        },
+        {
+          "type": "header_text",
+          "named": true
+        },
+        {
+          "type": "mailbox",
+          "named": true
+        },
+        {
+          "type": "quoted_string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "angle_address",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "email_address",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "body",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "base64_body",
+          "named": true
+        },
+        {
+          "type": "calendar_body",
+          "named": true
+        },
+        {
+          "type": "delivery_status_body",
+          "named": true
+        },
+        {
+          "type": "diff_body",
+          "named": true
+        },
+        {
+          "type": "html_body",
+          "named": true
+        },
+        {
+          "type": "json_body",
+          "named": true
+        },
+        {
+          "type": "multipart_body",
+          "named": true
+        },
+        {
+          "type": "plain_body",
+          "named": true
+        },
+        {
+          "type": "quoted_printable_body",
+          "named": true
+        },
+        {
+          "type": "rfc822_body",
+          "named": true
+        },
+        {
+          "type": "xml_body",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "boundary_parameter",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "parameter_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "parameter_value",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "content_type_header",
+    "named": true,
+    "fields": {
+      "media_type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "media_type",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "header_name",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "boundary_parameter",
+          "named": true
+        },
+        {
+          "type": "header_parameter",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "date_header",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "header_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "date_value",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "display_name",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "display_name_word",
+          "named": true
+        },
+        {
+          "type": "encoded_word",
+          "named": true
+        },
+        {
+          "type": "quoted_string",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "encoded_word",
+    "named": true,
+    "fields": {
+      "charset": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "charset",
+            "named": true
+          }
+        ]
+      },
+      "encoding": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "encoding",
+            "named": true
+          }
+        ]
+      },
+      "text": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "encoded_text",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "generic_header",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "header_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "unstructured_value",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "header",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "address_header",
+          "named": true
+        },
+        {
+          "type": "content_type_header",
+          "named": true
+        },
+        {
+          "type": "date_header",
+          "named": true
+        },
+        {
+          "type": "generic_header",
+          "named": true
+        },
+        {
+          "type": "message_id_header",
+          "named": true
+        },
+        {
+          "type": "received_header",
+          "named": true
+        },
+        {
+          "type": "subject_header",
+          "named": true
+        },
+        {
+          "type": "transfer_encoding_header",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "header_name",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "header_parameter",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "parameter_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "parameter_value",
+            "named": true
+          },
+          {
+            "type": "quoted_string",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "header_section",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "header",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "mailbox",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "display_name",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "angle_address",
+          "named": true
+        },
+        {
+          "type": "email_address",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "mbox_from_line",
+    "named": true,
+    "fields": {
+      "sender": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "email_address",
+            "named": true
+          }
+        ]
+      },
+      "timestamp": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "timestamp",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "mbox_message",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "body",
+          "named": true
+        },
+        {
+          "type": "header_section",
+          "named": true
+        },
+        {
+          "type": "mbox_from_line",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "message",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "body",
+          "named": true
+        },
+        {
+          "type": "header_section",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "message_id_header",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "header_name",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "header_text",
+          "named": true
+        },
+        {
+          "type": "message_id",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "mime_part",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "body",
+          "named": true
+        },
+        {
+          "type": "boundary_delimiter",
+          "named": true
+        },
+        {
+          "type": "header_section",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "multipart_body",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "boundary_end",
+          "named": true
+        },
+        {
+          "type": "epilogue",
+          "named": true
+        },
+        {
+          "type": "mime_part",
+          "named": true
+        },
+        {
+          "type": "preamble",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "plain_body",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "email_address",
+          "named": true
+        },
+        {
+          "type": "ip_address",
+          "named": true
+        },
+        {
+          "type": "quoted_line",
+          "named": true
+        },
+        {
+          "type": "url",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "quoted_printable_body",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "qp_escape",
+          "named": true
+        },
+        {
+          "type": "qp_soft_break",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "received_header",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "header_name",
+            "named": true
+          }
+        ]
+      },
+      "timestamp": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "date_value",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "angle_address",
+          "named": true
+        },
+        {
+          "type": "email_address",
+          "named": true
+        },
+        {
+          "type": "header_comment",
+          "named": true
+        },
+        {
+          "type": "header_text",
+          "named": true
+        },
+        {
+          "type": "ip_address",
+          "named": true
+        },
+        {
+          "type": "received_keyword",
+          "named": true
+        },
+        {
+          "type": "url",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "received_keyword",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "source_file",
+    "named": true,
+    "root": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "mbox_message",
+          "named": true
+        },
+        {
+          "type": "message",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "subject_header",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "header_name",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "unstructured_value",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "transfer_encoding_header",
+    "named": true,
+    "fields": {
+      "encoding": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "encoding_value",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "header_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "unstructured_value",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "angle_address",
+          "named": true
+        },
+        {
+          "type": "email_address",
+          "named": true
+        },
+        {
+          "type": "encoded_word",
+          "named": true
+        },
+        {
+          "type": "header_comment",
+          "named": true
+        },
+        {
+          "type": "header_text",
+          "named": true
+        },
+        {
+          "type": "ip_address",
+          "named": true
+        },
+        {
+          "type": "quoted_string",
+          "named": true
+        },
+        {
+          "type": "url",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": ",",
+    "named": false
+  },
+  {
+    "type": ":",
+    "named": false
+  },
+  {
+    "type": ";",
+    "named": false
+  },
+  {
+    "type": "<",
+    "named": false
+  },
+  {
+    "type": "=",
+    "named": false
+  },
+  {
+    "type": "=?",
+    "named": false
+  },
+  {
+    "type": ">",
+    "named": false
+  },
+  {
+    "type": "?",
+    "named": false
+  },
+  {
+    "type": "?=",
+    "named": false
+  },
+  {
+    "type": "BY",
+    "named": false
+  },
+  {
+    "type": "FOR",
+    "named": false
+  },
+  {
+    "type": "FROM",
+    "named": false
+  },
+  {
+    "type": "ID",
+    "named": false
+  },
+  {
+    "type": "VIA",
+    "named": false
+  },
+  {
+    "type": "WITH",
+    "named": false
+  },
+  {
+    "type": "base64_body",
+    "named": true
+  },
+  {
+    "type": "boundary_delimiter",
+    "named": true
+  },
+  {
+    "type": "boundary_end",
+    "named": true
+  },
+  {
+    "type": "by",
+    "named": false
+  },
+  {
+    "type": "calendar_body",
+    "named": true
+  },
+  {
+    "type": "charset",
+    "named": true
+  },
+  {
+    "type": "date_value",
+    "named": true
+  },
+  {
+    "type": "delivery_status_body",
+    "named": true
+  },
+  {
+    "type": "diff_body",
+    "named": true
+  },
+  {
+    "type": "display_name_word",
+    "named": true
+  },
+  {
+    "type": "email_address",
+    "named": true
+  },
+  {
+    "type": "encoded_text",
+    "named": true
+  },
+  {
+    "type": "encoding",
+    "named": true
+  },
+  {
+    "type": "encoding_value",
+    "named": true
+  },
+  {
+    "type": "epilogue",
+    "named": true
+  },
+  {
+    "type": "for",
+    "named": false
+  },
+  {
+    "type": "from",
+    "named": false
+  },
+  {
+    "type": "header_comment",
+    "named": true
+  },
+  {
+    "type": "header_text",
+    "named": true
+  },
+  {
+    "type": "html_body",
+    "named": true
+  },
+  {
+    "type": "id",
+    "named": false
+  },
+  {
+    "type": "ip_address",
+    "named": true
+  },
+  {
+    "type": "json_body",
+    "named": true
+  },
+  {
+    "type": "media_type",
+    "named": true
+  },
+  {
+    "type": "message_id",
+    "named": true
+  },
+  {
+    "type": "parameter_name",
+    "named": true
+  },
+  {
+    "type": "parameter_value",
+    "named": true
+  },
+  {
+    "type": "preamble",
+    "named": true
+  },
+  {
+    "type": "qp_escape",
+    "named": true
+  },
+  {
+    "type": "qp_soft_break",
+    "named": true
+  },
+  {
+    "type": "quoted_line",
+    "named": true
+  },
+  {
+    "type": "quoted_string",
+    "named": true
+  },
+  {
+    "type": "rfc822_body",
+    "named": true
+  },
+  {
+    "type": "timestamp",
+    "named": true
+  },
+  {
+    "type": "url",
+    "named": true
+  },
+  {
+    "type": "via",
+    "named": false
+  },
+  {
+    "type": "with",
+    "named": false
+  },
+  {
+    "type": "xml_body",
+    "named": true
+  }
+]

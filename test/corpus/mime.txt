@@ -1,0 +1,185 @@
+==================
+Multipart alternative with plain text and HTML
+==================
+From: sender@example.com
+To: reader@example.com
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+  boundary="----=_Alt_001"
+
+This is a multi-part message in MIME format.
+------=_Alt_001
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello=20World=3D!
+------=_Alt_001
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+
+<html><body><h1>Hello</h1></body></html>
+------=_Alt_001--
+Trailing epilogue line.
+
+---
+
+(source_file
+  (message
+    (header_section
+      (header
+        (address_header
+          name: (header_name)
+          (address_list
+            (mailbox
+              (email_address)))))
+      (header
+        (address_header
+          name: (header_name)
+          (address_list
+            (mailbox
+              (email_address)))))
+      (header
+        (generic_header
+          name: (header_name)
+          value: (unstructured_value
+            (header_text))))
+      (header
+        (content_type_header
+          name: (header_name)
+          media_type: (media_type)
+          (boundary_parameter
+            name: (parameter_name)
+            value: (parameter_value)))))
+    (body
+      (multipart_body
+        (preamble)
+        (mime_part
+          (boundary_delimiter)
+          (header_section
+            (header
+              (content_type_header
+                name: (header_name)
+                media_type: (media_type)
+                (header_parameter
+                  name: (parameter_name)
+                  value: (quoted_string))))
+            (header
+              (transfer_encoding_header
+                name: (header_name)
+                encoding: (encoding_value))))
+          (body
+            (quoted_printable_body
+              (qp_escape)
+              (qp_escape))))
+        (mime_part
+          (boundary_delimiter)
+          (header_section
+            (header
+              (content_type_header
+                name: (header_name)
+                media_type: (media_type)
+                (header_parameter
+                  name: (parameter_name)
+                  value: (quoted_string))))
+            (header
+              (transfer_encoding_header
+                name: (header_name)
+                encoding: (encoding_value))))
+          (body
+            (html_body)))
+        (boundary_end)
+        (epilogue)))))
+
+==================
+Nested multipart mixed with Base64 attachment
+==================
+From: sender@example.com
+Content-Type: multipart/mixed; boundary=outer_bound
+
+--outer_bound
+Content-Type: multipart/alternative; boundary="inner_bound"
+
+--inner_bound
+Content-Type: text/plain
+
+Plain version.
+--inner_bound
+Content-Type: text/html
+
+<p>HTML version.</p>
+--inner_bound--
+--outer_bound
+Content-Type: application/octet-stream; name="hello.bin"
+Content-Transfer-Encoding: base64
+
+SGVsbG8gV29ybGQh
+--outer_bound--
+
+---
+
+(source_file
+  (message
+    (header_section
+      (header
+        (address_header
+          name: (header_name)
+          (address_list
+            (mailbox
+              (email_address)))))
+      (header
+        (content_type_header
+          name: (header_name)
+          media_type: (media_type)
+          (boundary_parameter
+            name: (parameter_name)
+            value: (parameter_value)))))
+    (body
+      (multipart_body
+        (mime_part
+          (boundary_delimiter)
+          (header_section
+            (header
+              (content_type_header
+                name: (header_name)
+                media_type: (media_type)
+                (boundary_parameter
+                  name: (parameter_name)
+                  value: (parameter_value)))))
+          (body
+            (multipart_body
+              (mime_part
+                (boundary_delimiter)
+                (header_section
+                  (header
+                    (content_type_header
+                      name: (header_name)
+                      media_type: (media_type))))
+                (body
+                  (plain_body)))
+              (mime_part
+                (boundary_delimiter)
+                (header_section
+                  (header
+                    (content_type_header
+                      name: (header_name)
+                      media_type: (media_type))))
+                (body
+                  (html_body)))
+              (boundary_end))))
+        (mime_part
+          (boundary_delimiter)
+          (header_section
+            (header
+              (content_type_header
+                name: (header_name)
+                media_type: (media_type)
+                (header_parameter
+                  name: (parameter_name)
+                  value: (quoted_string))))
+            (header
+              (transfer_encoding_header
+                name: (header_name)
+                encoding: (encoding_value))))
+          (body
+            (base64_body)))
+        (boundary_end)))))

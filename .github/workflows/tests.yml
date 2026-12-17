@@ -1,0 +1,64 @@
+name: Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Tree-sitter Grammar & Query Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install tree-sitter-cli
+        run: npm ci
+
+      - name: Check Wasm scanner constraints
+        run: |
+          if grep -q '<ctype\.h>' src/scanner.c; then
+            echo "::error::src/scanner.c must not include <ctype.h> (incompatible with Wasm/WASI runtimes)."
+            exit 1
+          fi
+
+      - name: Generate parser and run tests
+        run: |
+          ./node_modules/.bin/tree-sitter generate
+          ./node_modules/.bin/tree-sitter test
+          node --test test/stress.mjs
+
+      - name: Parse email fixtures
+        run: |
+          shopt -s nullglob globstar
+          files=(fixtures/**/*.eml fixtures/**/*.mbox fixtures/**/*.mbx fixtures/**/*.mboxz fixtures/**/*.msg)
+          if [ ${#files[@]} -gt 0 ]; then
+            ./node_modules/.bin/tree-sitter parse --quiet "${files[@]}"
+          fi
+
+      - name: Validate queries
+        run: |
+          SAMPLE="fixtures/emails/multipart/nested_multipart.eml"
+          if [ ! -f "$SAMPLE" ]; then
+            SAMPLE="$(find fixtures -type f \( -name '*.eml' -o -name '*.mbox' \) | head -n 1)"
+          fi
+          ./node_modules/.bin/tree-sitter query queries/highlights.scm "$SAMPLE" > /dev/null
+          ./node_modules/.bin/tree-sitter query queries/injections.scm "$SAMPLE" > /dev/null
+          ./node_modules/.bin/tree-sitter query queries/folds.scm "$SAMPLE" > /dev/null
+          ./node_modules/.bin/tree-sitter query queries/outline.scm "$SAMPLE" > /dev/null

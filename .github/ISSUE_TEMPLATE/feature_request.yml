@@ -1,0 +1,37 @@
+name: Feature request
+description: Suggest a new RFC header grammar rule, MIME body type, or query improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What email construct or RFC syntax would this improve?
+      placeholder: e.g. Structured parsing for RFC 3464 delivery-status headers...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed behavior
+      description: Describe the expected syntax tree nodes or query captures.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample
+    attributes:
+      label: Example email snippet
+      description: Optional — paste a sanitized `.eml` or `.mbox` example illustrating the format.
+      render: email
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Alternatives & additional context
+      description: Any RFC references or alternative approaches you've considered.
+    validations:
+      required: false

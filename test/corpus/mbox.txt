@@ -1,0 +1,61 @@
+==================
+MBOX file with multiple messages
+==================
+From alice@example.com Sat Dec  5 14:00:00 2026
+From: Alice <alice@example.com>
+Subject: First message
+
+Hello from message one.
+From bob@example.com Sat Dec  5 14:05:00 2026
+From: Bob <bob@example.com>
+Subject: Second message
+
+Hello from message two.
+
+---
+
+(source_file
+  (mbox_message
+    (mbox_from_line
+      sender: (email_address)
+      timestamp: (timestamp))
+    (header_section
+      (header
+        (address_header
+          name: (header_name)
+          (address_list
+            (mailbox
+              name: (display_name
+                (display_name_word))
+              (angle_address
+                (email_address))))))
+      (header
+        (subject_header
+          name: (header_name)
+          value: (unstructured_value
+            (header_text)
+            (header_text)))))
+    (body
+      (plain_body)))
+  (mbox_message
+    (mbox_from_line
+      sender: (email_address)
+      timestamp: (timestamp))
+    (header_section
+      (header
+        (address_header
+          name: (header_name)
+          (address_list
+            (mailbox
+              name: (display_name
+                (display_name_word))
+              (angle_address
+                (email_address))))))
+      (header
+        (subject_header
+          name: (header_name)
+          value: (unstructured_value
+            (header_text)
+            (header_text)))))
+    (body
+      (plain_body))))

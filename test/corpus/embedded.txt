@@ -1,0 +1,160 @@
+==================
+Embedded MIME body types (AMP HTML, XML, JSON, Diff, Calendar, RFC822, Delivery-Status)
+==================
+From: alice@example.com
+Content-Type: multipart/mixed; boundary="emb-bound"
+
+--emb-bound
+Content-Type: text/x-amp-html; charset="UTF-8"
+
+<!doctype html><html amp4email><body>Hi</body></html>
+--emb-bound
+Content-Type: application/xml
+
+<note><to>Bob</to></note>
+--emb-bound
+Content-Type: application/json
+
+{"status": "ok"}
+--emb-bound
+Content-Type: text/x-diff; name="fix.patch"
+
+--- a/file.txt
++++ b/file.txt
+@@ -1 +1 @@
+-old
++new
+--emb-bound
+Content-Type: text/calendar; method=REQUEST
+
+BEGIN:VCALENDAR
+VERSION:2.0
+END:VCALENDAR
+--emb-bound
+Content-Type: message/rfc822
+
+From: original@example.com
+Subject: Forwarded
+
+Hello!
+--emb-bound
+Content-Type: message/delivery-status
+
+Reporting-MTA: dns; mx.example.com
+Action: failed
+--emb-bound
+Content-Type: image/svg+xml; name="icon.svg"
+Content-Transfer-Encoding: base64
+
+PHN2Zy8+
+--emb-bound--
+
+---
+
+(source_file
+  (message
+    (header_section
+      (header
+        (address_header
+          name: (header_name)
+          (address_list
+            (mailbox
+              (email_address)))))
+      (header
+        (content_type_header
+          name: (header_name)
+          media_type: (media_type)
+          (boundary_parameter
+            name: (parameter_name)
+            value: (parameter_value)))))
+    (body
+      (multipart_body
+        (mime_part
+          (boundary_delimiter)
+          (header_section
+            (header
+              (content_type_header
+                name: (header_name)
+                media_type: (media_type)
+                (header_parameter
+                  name: (parameter_name)
+                  value: (quoted_string)))))
+          (body
+            (html_body)))
+        (mime_part
+          (boundary_delimiter)
+          (header_section
+            (header
+              (content_type_header
+                name: (header_name)
+                media_type: (media_type))))
+          (body
+            (xml_body)))
+        (mime_part
+          (boundary_delimiter)
+          (header_section
+            (header
+              (content_type_header
+                name: (header_name)
+                media_type: (media_type))))
+          (body
+            (json_body)))
+        (mime_part
+          (boundary_delimiter)
+          (header_section
+            (header
+              (content_type_header
+                name: (header_name)
+                media_type: (media_type)
+                (header_parameter
+                  name: (parameter_name)
+                  value: (quoted_string)))))
+          (body
+            (diff_body)))
+        (mime_part
+          (boundary_delimiter)
+          (header_section
+            (header
+              (content_type_header
+                name: (header_name)
+                media_type: (media_type)
+                (header_parameter
+                  name: (parameter_name)
+                  value: (parameter_value)))))
+          (body
+            (calendar_body)))
+        (mime_part
+          (boundary_delimiter)
+          (header_section
+            (header
+              (content_type_header
+                name: (header_name)
+                media_type: (media_type))))
+          (body
+            (rfc822_body)))
+        (mime_part
+          (boundary_delimiter)
+          (header_section
+            (header
+              (content_type_header
+                name: (header_name)
+                media_type: (media_type))))
+          (body
+            (delivery_status_body)))
+        (mime_part
+          (boundary_delimiter)
+          (header_section
+            (header
+              (content_type_header
+                name: (header_name)
+                media_type: (media_type)
+                (header_parameter
+                  name: (parameter_name)
+                  value: (quoted_string))))
+            (header
+              (transfer_encoding_header
+                name: (header_name)
+                encoding: (encoding_value))))
+          (body
+            (base64_body)))
+        (boundary_end)))))

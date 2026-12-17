@@ -1,0 +1,44 @@
+name: Bug report
+description: Report parsing errors, grammar bugs, scanner crashes, or query issues
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue!
+        **Security vulnerabilities** should not be reported here — please use [GitHub Private Vulnerability Reporting](https://github.com/mariozaizar/tree-sitter-email/security/advisories/new) instead.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the parsing bug and what syntax tree or query match you expected instead.
+      placeholder: e.g. A folded header or nested MIME boundary fails to parse cleanly.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample
+    attributes:
+      label: Minimal email sample
+      description: Paste a minimal, sanitized `.eml` or `.mbox` snippet that reproduces the issue (remove any private data).
+      render: email
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version & Environment
+      description: Include your OS, `tree-sitter-cli` or editor version, and `tree-sitter-email` version or commit SHA.
+      placeholder: e.g. tree-sitter-email v0.0.1, tree-sitter-cli 0.24.7, macOS 15
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Relevant `tree-sitter parse` output or screenshots.
+    validations:
+      required: false
