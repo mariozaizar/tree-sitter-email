@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.3] - 2026-12-17
+
+### Changed
+
+- Upgraded `tree-sitter-cli` from `0.24.7` to `0.27.3` and regenerated parser sources (`src/parser.c`, `src/grammar.json`, `src/tree_sitter/`) for Tree-sitter ABI 15 ([#2](https://github.com/mariozaizar/tree-sitter-email/pull/2)).
+
 ## [0.0.2] - 2026-12-17
 
 ### Added
@@ -25,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Initial Standalone Release (`v0.0.1`)**: Extracted `tree-sitter-email` from [`mariozaizar/zed-email`](https://github.com/mariozaizar/zed-email) into a standalone repository with generated parser sources (`src/`), Wasm-compatible C external scanner (`src/scanner.c`), corpus & stress tests (`test/`), Tree-sitter queries (`queries/`), and synced raw email fixtures (`fixtures/emails/`).
 
-[Unreleased]: https://github.com/mariozaizar/tree-sitter-email/compare/v0.0.2...HEAD
+[Unreleased]: https://github.com/mariozaizar/tree-sitter-email/compare/v0.0.3...HEAD
+[0.0.3]: https://github.com/mariozaizar/tree-sitter-email/compare/v0.0.2...v0.0.3
 [0.0.2]: https://github.com/mariozaizar/tree-sitter-email/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/mariozaizar/tree-sitter-email/releases/tag/v0.0.1

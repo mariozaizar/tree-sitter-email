@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-email",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "homepage": "https://mariozaizar.github.io/tree-sitter-email/",
   "description": "Tree-sitter grammar for RFC 5322 / MIME / MBOX email messages (.eml, .mbox, .mbx, .mboxz, .msg)",
   "license": "MIT",
