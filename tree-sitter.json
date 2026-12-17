@@ -1,0 +1,33 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "email",
+      "camelcase": "Email",
+      "scope": "source.email",
+      "path": ".",
+      "file-types": [
+        "eml",
+        "mbox",
+        "mbx",
+        "mboxz",
+        "msg"
+      ],
+      "highlights": "queries/highlights.scm",
+      "injections": "queries/injections.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.0.1",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for RFC 5322 / MIME / MBOX email messages",
+    "authors": [
+      {
+        "name": "Mario Zaizar"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/mariozaizar/tree-sitter-email"
+    }
+  }
+}

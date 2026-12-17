@@ -1,0 +1,112 @@
+==================
+Structured Received traces, auth/X-* headers, comments, URLs, IPs, and reply quotes
+==================
+Received: from [IPv6:2001:db8::1] (mail.example.com [203.0.113.5])
+        by mx.example.com (Postfix) with ESMTPS id ABC123
+        for <bob@example.com>; Tue, 01 Dec 2026 12:30:10 +0000 (UTC)
+Received-SPF: pass (example.com: permitted sender) client-ip=203.0.113.5;
+X-Originating-IP: [192.0.2.10]
+From: alice@example.com
+Content-Type: text/plain; charset="utf-8"
+
+> On Mon, Bob wrote:
+> Check https://example.com/status
+
+Server 198.51.100.42 is up at https://example.com/health and [fe80::1%eth0].
+
+---
+
+(source_file
+  (message
+    (header_section
+      (header
+        (received_header
+          name: (header_name)
+          (received_keyword)
+          (ip_address)
+          (header_comment)
+          (received_keyword)
+          (header_text)
+          (header_comment)
+          (received_keyword)
+          (header_text)
+          (received_keyword)
+          (header_text)
+          (received_keyword)
+          (angle_address
+            (email_address))
+          timestamp: (date_value)))
+      (header
+        (generic_header
+          name: (header_name)
+          value: (unstructured_value
+            (header_text)
+            (header_comment)
+            (header_text)
+            (header_text)
+            (ip_address)
+            (header_text))))
+      (header
+        (generic_header
+          name: (header_name)
+          value: (unstructured_value
+            (ip_address))))
+      (header
+        (address_header
+          name: (header_name)
+          (address_list
+            (mailbox
+              (email_address)))))
+      (header
+        (content_type_header
+          name: (header_name)
+          media_type: (media_type)
+          (header_parameter
+            name: (parameter_name)
+            value: (quoted_string)))))
+    (body
+      (plain_body
+        (quoted_line)
+        (quoted_line)
+        (ip_address)
+        (url)
+        (ip_address)))))
+
+==================
+Quoted-Printable escapes and soft line breaks
+==================
+From: alice@example.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Caf=C3=A9 review =
+notes: a =3D b.
+
+---
+
+(source_file
+  (message
+    (header_section
+      (header
+        (address_header
+          name: (header_name)
+          (address_list
+            (mailbox
+              (email_address)))))
+      (header
+        (content_type_header
+          name: (header_name)
+          media_type: (media_type)
+          (header_parameter
+            name: (parameter_name)
+            value: (quoted_string))))
+      (header
+        (transfer_encoding_header
+          name: (header_name)
+          encoding: (encoding_value))))
+    (body
+      (quoted_printable_body
+        (qp_escape)
+        (qp_escape)
+        (qp_soft_break)
+        (qp_escape)))))

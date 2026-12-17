@@ -1,0 +1,59 @@
+==================
+RFC 2047 Base64 and Quoted-Printable encoded-words
+==================
+From: =?UTF-8?B?TWFyaW8gWmFpemFy?= <mario@example.com>
+Subject: =?UTF-8?Q?Caf=C3=A9_Update?= and =?windows-1251?B?0J/RgNC40LLQtdGC?=
+
+Body text.
+
+---
+
+(source_file
+  (message
+    (header_section
+      (header
+        (address_header
+          name: (header_name)
+          (address_list
+            (mailbox
+              name: (display_name
+                (encoded_word
+                  charset: (charset)
+                  encoding: (encoding)
+                  text: (encoded_text)))
+              (angle_address
+                (email_address))))))
+      (header
+        (subject_header
+          name: (header_name)
+          value: (unstructured_value
+            (encoded_word
+              charset: (charset)
+              encoding: (encoding)
+              text: (encoded_text))
+            (header_text)
+            (encoded_word
+              charset: (charset)
+              encoding: (encoding)
+              text: (encoded_text))))))
+    (body
+      (plain_body))))
+
+==================
+RFC 2231 language tag in RFC 2047 charset
+==================
+X-Language-Tag: =?utf-8*en?q?International_Mail?=
+
+---
+
+(source_file
+  (message
+    (header_section
+      (header
+        (generic_header
+          name: (header_name)
+          value: (unstructured_value
+            (encoded_word
+              charset: (charset)
+              encoding: (encoding)
+              text: (encoded_text))))))))

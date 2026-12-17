@@ -1,0 +1,110 @@
+==================
+Empty Return-Path, empty Subject, and header-only message
+==================
+Return-Path: <>
+From: mailer-daemon@example.com
+Subject:
+X-Empty:   
+
+---
+
+(source_file
+  (message
+    (header_section
+      (header
+        (address_header
+          name: (header_name)
+          (address_list
+            (mailbox
+              (angle_address)))))
+      (header
+        (address_header
+          name: (header_name)
+          (address_list
+            (mailbox
+              (email_address)))))
+      (header
+        (subject_header
+          name: (header_name)))
+      (header
+        (generic_header
+          name: (header_name)
+          value: (unstructured_value))))))
+
+==================
+Boundary-like dashes inside body do not split MIME part
+==================
+From: test@example.com
+Content-Type: multipart/mixed; boundary="real-boundary"
+
+--real-boundary
+Content-Type: text/plain
+
+Here is a signature divider:
+-- 
+--not-a-boundary
+Still inside the same plain text part.
+--real-boundary--
+---
+
+(source_file
+  (message
+    (header_section
+      (header
+        (address_header
+          name: (header_name)
+          (address_list
+            (mailbox
+              (email_address)))))
+      (header
+        (content_type_header
+          name: (header_name)
+          media_type: (media_type)
+          (boundary_parameter
+            name: (parameter_name)
+            value: (parameter_value)))))
+    (body
+      (multipart_body
+        (mime_part
+          (boundary_delimiter)
+          (header_section
+            (header
+              (content_type_header
+                name: (header_name)
+                media_type: (media_type))))
+          (body
+            (plain_body)))
+        (boundary_end)))))
+
+==================
+HTML part with quoted-printable encoding still parses as html_body
+==================
+From: newsletter@example.com
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<div class=3D"main">Hello!</div>
+---
+
+(source_file
+  (message
+    (header_section
+      (header
+        (address_header
+          name: (header_name)
+          (address_list
+            (mailbox
+              (email_address)))))
+      (header
+        (content_type_header
+          name: (header_name)
+          media_type: (media_type)
+          (header_parameter
+            name: (parameter_name)
+            value: (parameter_value))))
+      (header
+        (transfer_encoding_header
+          name: (header_name)
+          encoding: (encoding_value))))
+    (body
+      (html_body))))

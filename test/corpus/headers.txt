@@ -1,0 +1,113 @@
+==================
+Basic RFC 5322 email
+==================
+From: Alice Example <alice@example.com>
+To: Bob <bob@example.org>, carol@example.net
+Date: Sat, 05 Dec 2026 14:10:00 -0800
+Message-ID: <msg-001@example.com>
+Subject: Hello from Zed
+X-Custom-Header: custom value
+
+Hello Bob,
+
+This is a plain text message body.
+
+---
+
+(source_file
+  (message
+    (header_section
+      (header
+        (address_header
+          name: (header_name)
+          (address_list
+            (mailbox
+              name: (display_name
+                (display_name_word)
+                (display_name_word))
+              (angle_address
+                (email_address))))))
+      (header
+        (address_header
+          name: (header_name)
+          (address_list
+            (mailbox
+              name: (display_name
+                (display_name_word))
+              (angle_address
+                (email_address)))
+            (mailbox
+              (email_address)))))
+      (header
+        (date_header
+          name: (header_name)
+          value: (date_value)))
+      (header
+        (message_id_header
+          name: (header_name)
+          (message_id)))
+      (header
+        (subject_header
+          name: (header_name)
+          value: (unstructured_value
+            (header_text)
+            (header_text)
+            (header_text))))
+      (header
+        (generic_header
+          name: (header_name)
+          value: (unstructured_value
+            (header_text)
+            (header_text)))))
+    (body
+      (plain_body))))
+
+==================
+Folded multiline headers and quoted display name
+==================
+From: "Zaizar, Mario" <mario@example.com>
+To: team@example.com,
+  dev-list@example.org
+Subject: Very long subject line
+  that folds across
+	multiple lines
+
+Body line 1.
+
+---
+
+(source_file
+  (message
+    (header_section
+      (header
+        (address_header
+          name: (header_name)
+          (address_list
+            (mailbox
+              name: (display_name
+                (quoted_string))
+              (angle_address
+                (email_address))))))
+      (header
+        (address_header
+          name: (header_name)
+          (address_list
+            (mailbox
+              (email_address))
+            (mailbox
+              (email_address)))))
+      (header
+        (subject_header
+          name: (header_name)
+          value: (unstructured_value
+            (header_text)
+            (header_text)
+            (header_text)
+            (header_text)
+            (header_text)
+            (header_text)
+            (header_text)
+            (header_text)
+            (header_text)))))
+    (body
+      (plain_body))))
