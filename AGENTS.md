@@ -13,6 +13,7 @@ This document provides operational context, technical constraints, testing proto
 - `queries/`: Editor queries (`highlights.scm`, `injections.scm`, `folds.scm`, `outline.scm`).
 - `test/`: Corpus tests (`test/corpus/`) and pathological linear-time stress tests (`test/stress.mjs`).
 - `fixtures/emails/`: Centralized raw email fixture corpus synced from [`mariozaizar/emails`](https://github.com/mariozaizar/emails) via `./scripts/sync_fixtures.sh`.
+- `docs/`: Zero-dependency GitHub Pages promotional landing page (`https://mariozaizar.github.io/tree-sitter-email/`).
 
 ### Technical Constraints & Testing Protocol
 
