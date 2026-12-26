@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-26
+
+### Added
+
+- **Structured `message/delivery-status` (RFC 3464) Parsing & Highlighting**: Replaced the opaque `delivery_status_body` scanner block with structured Tree-sitter rules (`dsn_action_field`, `dsn_status_field`, `dsn_diagnostic_field`, `dsn_date_field`, `dsn_typed_field`, `dsn_info_field`, `dsn_generic_field`) and highlight captures for DSN field names, action keywords (`failed`, `delayed`, `delivered`, `relayed`, `expanded`), type prefixes (`dns;`, `rfc822;`, `smtp;`, `X-*;`), SMTP and enhanced status codes (`5.1.1`, `550`, `550-5.1.1`), dates, comments, IPs, emails, and URLs.
+- **DSN Corpus Tests (`test/corpus/delivery_status.txt`)**: Added corpus test coverage for multi-block RFC 3464 delivery reports, folded `Diagnostic-Code` lines, and `X-*` extension fields.
+
 ## [0.0.3] - 2026-12-17
 
 ### Changed
@@ -31,7 +38,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Initial Standalone Release (`v0.0.1`)**: Extracted `tree-sitter-email` from [`mariozaizar/zed-email`](https://github.com/mariozaizar/zed-email) into a standalone repository with generated parser sources (`src/`), Wasm-compatible C external scanner (`src/scanner.c`), corpus & stress tests (`test/`), Tree-sitter queries (`queries/`), and synced raw email fixtures (`fixtures/emails/`).
 
-[Unreleased]: https://github.com/mariozaizar/tree-sitter-email/compare/v0.0.3...HEAD
+[Unreleased]: https://github.com/mariozaizar/tree-sitter-email/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/mariozaizar/tree-sitter-email/compare/v0.0.3...v0.1.0
 [0.0.3]: https://github.com/mariozaizar/tree-sitter-email/compare/v0.0.2...v0.0.3
 [0.0.2]: https://github.com/mariozaizar/tree-sitter-email/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/mariozaizar/tree-sitter-email/releases/tag/v0.0.1
