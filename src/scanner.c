@@ -20,7 +20,7 @@ enum TokenType {
   DIFF_BODY,
   CALENDAR_BODY,
   RFC822_BODY,
-  DELIVERY_STATUS_BODY,
+  DSN_LINE_START,
   BASE64_BODY,
   QP_LINE_START,
   PLAIN_LINE_START,
@@ -562,13 +562,13 @@ bool tree_sitter_email_external_scanner_scan(
     if (valid_symbols[RFC822_BODY] && s->part_content_type == CT_RFC822) {
       return scan_body_block(s, lexer, RFC822_BODY);
     }
-    if (valid_symbols[DELIVERY_STATUS_BODY] && s->part_content_type == CT_DELIVERY_STATUS) {
-      return scan_body_block(s, lexer, DELIVERY_STATUS_BODY);
+    if (valid_symbols[DSN_LINE_START] && s->part_content_type == CT_DELIVERY_STATUS) {
+      return scan_body_line_start(s, lexer, DSN_LINE_START);
     }
     if (valid_symbols[QP_LINE_START] && s->part_encoding == ENC_QP) {
       return scan_body_line_start(s, lexer, QP_LINE_START);
     }
-    if (valid_symbols[PLAIN_LINE_START] && s->part_encoding != ENC_QP) {
+    if (valid_symbols[PLAIN_LINE_START] && s->part_encoding != ENC_QP && s->part_content_type != CT_DELIVERY_STATUS) {
       return scan_body_line_start(s, lexer, PLAIN_LINE_START);
     }
   }

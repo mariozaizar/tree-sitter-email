@@ -31,7 +31,7 @@ module.exports = grammar({
     $.diff_body,
     $.calendar_body,
     $.rfc822_body,
-    $.delivery_status_body,
+    $._dsn_line_start,
     $.base64_body,
     $._qp_line_start,
     $._plain_line_start,
@@ -330,6 +330,166 @@ module.exports = grammar({
         $._header_body_separator,
         optional($.body),
       )),
+    ),
+
+    // Structured message/delivery-status (RFC 3464) body
+    delivery_status_body: $ => repeat1(seq(
+      $._dsn_line_start,
+      choice(
+        $.dsn_action_field,
+        $.dsn_status_field,
+        $.dsn_diagnostic_field,
+        $.dsn_date_field,
+        $.dsn_typed_field,
+        $.dsn_info_field,
+        $.dsn_generic_field,
+        $._dsn_blank_line,
+        $._dsn_fallback_line,
+      ),
+    )),
+
+    _dsn_blank_line: () => /[ \t]*\r?\n/,
+
+    _dsn_fallback_line: $ => seq(
+      alias(token(prec(-1, /[^:\r\n]+/)), $.header_text),
+      $._newline,
+    ),
+
+    dsn_action_field: $ => seq(
+      field('name', alias(token(prec(3, /[Aa][Cc][Tt][Ii][Oo][Nn]/)), $.dsn_field_name)),
+      ':',
+      optional($._fws),
+      optional(choice(
+        seq(
+          field('value', $.dsn_action_value),
+          optional(seq(optional($._fws), $.dsn_unstructured_value)),
+        ),
+        $.dsn_unstructured_value,
+      )),
+      $._newline,
+    ),
+
+    dsn_action_value: () => token(prec(3, /([Ff][Aa][Ii][Ll][Ee][Dd]|[Dd][Ee][Ll][Aa][Yy][Ee][Dd]|[Dd][Ee][Ll][Ii][Vv][Ee][Rr][Ee][Dd]|[Rr][Ee][Ll][Aa][Yy][Ee][Dd]|[Ee][Xx][Pp][Aa][Nn][Dd][Ee][Dd])/)),
+
+    dsn_status_field: $ => seq(
+      field('name', alias(token(prec(3, /[Ss][Tt][Aa][Tt][Uu][Ss]/)), $.dsn_field_name)),
+      ':',
+      optional($._fws),
+      optional(choice(
+        seq(
+          field('value', $.dsn_status_code),
+          optional(seq(optional($._fws), $.dsn_unstructured_value)),
+        ),
+        $.dsn_unstructured_value,
+      )),
+      $._newline,
+    ),
+
+    dsn_status_code: () => token(prec(3, /[245]\.[0-9]{1,3}\.[0-9]{1,3}/)),
+    dsn_smtp_code: () => token(prec(3, /[245][0-9]{2}/)),
+    dsn_smtp_enhanced_code: () => token(prec(3, /[245][0-9]{2}-[245]\.[0-9]{1,3}\.[0-9]{1,3}/)),
+    dsn_type_prefix: () => token(prec(3, /([Dd][Nn][Ss]|[Rr][Ff][Cc]822|[Ss][Mm][Tt][Pp]|[Xx]-[A-Za-z0-9-]+)/)),
+
+    dsn_diagnostic_field: $ => seq(
+      field('name', alias(token(prec(3, /[Dd][Ii][Aa][Gg][Nn][Oo][Ss][Tt][Ii][Cc]-[Cc][Oo][Dd][Ee]/)), $.dsn_field_name)),
+      ':',
+      optional($._fws),
+      optional(seq(
+        field('type', $.dsn_type_prefix),
+        ';',
+        optional($._fws),
+      )),
+      optional(field('value', $.dsn_diagnostic_value)),
+      $._newline,
+    ),
+
+    dsn_diagnostic_value: $ => seq(
+      $._dsn_diagnostic_atom,
+      repeat(choice($._fws, $._dsn_diagnostic_atom)),
+    ),
+
+    _dsn_diagnostic_atom: $ => choice(
+      ';',
+      $.dsn_smtp_enhanced_code,
+      $.dsn_status_code,
+      $.dsn_smtp_code,
+      $.header_comment,
+      $.url,
+      $.ip_address,
+      $.angle_address,
+      $.email_address,
+      $.quoted_string,
+      prec(-1, alias($.dsn_type_prefix, $.header_text)),
+      alias(/[^<="()\[\];\r\n \t]+|[=()\[\]]/, $.header_text),
+    ),
+
+    dsn_date_field: $ => seq(
+      field('name', alias(
+        token(prec(3, /([Aa][Rr][Rr][Ii][Vv][Aa][Ll]-[Dd][Aa][Tt][Ee]|[Ll][Aa][Ss][Tt]-[Aa][Tt][Tt][Ee][Mm][Pp][Tt]-[Dd][Aa][Tt][Ee]|[Ww][Ii][Ll][Ll]-[Rr][Ee][Tt][Rr][Yy]-[Uu][Nn][Tt][Ii][Ll])/)),
+        $.dsn_field_name,
+      )),
+      ':',
+      optional($._fws),
+      optional(field('value', alias(/[^\r\n]+(\r?\n[ \t]+[^\r\n]+)*/, $.date_value))),
+      $._newline,
+    ),
+
+    dsn_typed_field: $ => seq(
+      field('name', alias(
+        token(prec(3, /(([Rr][Ee][Pp][Oo][Rr][Tt][Ii][Nn][Gg]|[Rr][Ee][Cc][Ee][Ii][Vv][Ee][Dd]-[Ff][Rr][Oo][Mm]|[Rr][Ee][Mm][Oo][Tt][Ee])-[Mm][Tt][Aa]|([Oo][Rr][Ii][Gg][Ii][Nn][Aa][Ll]|[Ff][Ii][Nn][Aa][Ll])-[Rr][Ee][Cc][Ii][Pp][Ii][Ee][Nn][Tt]|[Dd][Ss][Nn]-[Gg][Aa][Tt][Ee][Ww][Aa][Yy])/)),
+        $.dsn_field_name,
+      )),
+      ':',
+      optional($._fws),
+      optional(seq(
+        field('type', $.dsn_type_prefix),
+        ';',
+        optional($._fws),
+      )),
+      optional(field('value', $.dsn_unstructured_value)),
+      $._newline,
+    ),
+
+    dsn_info_field: $ => seq(
+      field('name', alias(
+        token(prec(3, /([Oo][Rr][Ii][Gg][Ii][Nn][Aa][Ll]-[Ee][Nn][Vv][Ee][Ll][Oo][Pp][Ee]-[Ii][Dd]|[Ff][Ii][Nn][Aa][Ll]-[Ll][Oo][Gg]-[Ii][Dd])/)),
+        $.dsn_field_name,
+      )),
+      ':',
+      optional($._fws),
+      optional(field('value', $.dsn_unstructured_value)),
+      $._newline,
+    ),
+
+    dsn_generic_field: $ => seq(
+      field('name', $.header_name),
+      ':',
+      optional($._fws),
+      optional(seq(
+        field('type', $.dsn_type_prefix),
+        ';',
+        optional($._fws),
+      )),
+      optional(field('value', $.dsn_unstructured_value)),
+      $._newline,
+    ),
+
+    dsn_unstructured_value: $ => seq(
+      $._dsn_value_atom,
+      repeat(choice($._fws, $._dsn_value_atom)),
+    ),
+
+    _dsn_value_atom: $ => choice(
+      ';',
+      $.encoded_word,
+      $.header_comment,
+      $.url,
+      $.ip_address,
+      $.angle_address,
+      $.email_address,
+      $.quoted_string,
+      prec(-1, alias($.dsn_type_prefix, $.header_text)),
+      alias(/[^<="()\[\];\r\n \t]+|[=()\[\]]/, $.header_text),
     ),
 
     // Quoted-Printable body with =XX escapes and = soft line breaks

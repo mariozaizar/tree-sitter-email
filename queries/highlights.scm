@@ -77,6 +77,18 @@
 (qp_soft_break) @punctuation.special
 (quoted_line) @comment
 
+; Structured message/delivery-status (RFC 3464) fields
+(dsn_field_name) @keyword
+(dsn_action_value) @constant
+(dsn_type_prefix) @type
+(dsn_status_code) @number
+(dsn_smtp_code) @number
+(dsn_smtp_enhanced_code) @number
+
+((dsn_generic_field
+  name: (header_name) @attribute)
+  (#match? @attribute "^[Xx]-"))
+
 ; Punctuation
 [
   ":"

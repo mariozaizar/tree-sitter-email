@@ -140,7 +140,15 @@ PHN2Zy8+
                 name: (header_name)
                 media_type: (media_type))))
           (body
-            (delivery_status_body)))
+            (delivery_status_body
+              (dsn_typed_field
+                name: (dsn_field_name)
+                type: (dsn_type_prefix)
+                value: (dsn_unstructured_value
+                  (header_text)))
+              (dsn_action_field
+                name: (dsn_field_name)
+                value: (dsn_action_value)))))
         (mime_part
           (boundary_delimiter)
           (header_section
